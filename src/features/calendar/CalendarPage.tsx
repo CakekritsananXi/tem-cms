@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Plus, Grid3X3, List, Calendar as CalendarIcon, Filter, X } from 'lucide-react';
 import { addMonths, subMonths, format } from 'date-fns';
@@ -143,7 +145,6 @@ const Calendar = () => {
       {/* Calendar Grid */}
       <div className="bg-white rounded-2xl shadow-soft border border-neutral-100 overflow-hidden">
         <CalendarGrid 
-          view={view} 
           currentDate={currentDate} 
           onDateClick={handleOpenNewContentModal}
         />
