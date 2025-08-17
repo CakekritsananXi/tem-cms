@@ -12,7 +12,7 @@ const Login: React.FC = () => {
         <h1 className="text-2xl font-bold text-neutral-900 text-center mb-6">Welcome to ContentFlow</h1>
         <Auth
           supabaseClient={supabase}
-          providers={[]} // You can add 'google', 'github', etc. here if configured in Supabase
+          providers={['google', 'github']}
           appearance={{
             theme: ThemeSupa,
             variables: {
