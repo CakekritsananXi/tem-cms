@@ -318,3 +318,20 @@ export const getTeamMembers = async (teamId: string): Promise<TeamMemberWithProf
 
   return data || [];
 };
+
+/**
+ * Invokes the 'invite-member' edge function to send an invitation.
+ * @param teamId The ID of the team to invite the member to.
+ * @param email The email of the user to invite.
+ * @param role The role to assign to the new member.
+ */
+export const inviteTeamMember = async (teamId: string, email: string, role: 'admin' | 'viewer'): Promise<void> => {
+  const { error } = await supabase.functions.invoke('invite-member', {
+    body: { teamId, email, role },
+  });
+
+  if (error) {
+    console.error('Error inviting team member:', error);
+    throw error;
+  }
+};
