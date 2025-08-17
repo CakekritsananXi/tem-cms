@@ -1,14 +1,22 @@
 "use client";
 
-import { MessageSquare, FileText, Calendar } from 'lucide-react';
+import React from 'react';
+import { LucideIcon } from 'lucide-react'; // Only LucideIcon type is needed here
 
-const RecentActivity = () => {
-  const activities = [
-    { id: 1, type: 'comment', description: 'Sarah commented on "Q3 Content Plan"', time: '2 hours ago', icon: MessageSquare, color: 'text-warm-blue' },
-    { id: 2, type: 'update', description: 'Updated "Blog Post: AI in Marketing"', time: 'Yesterday', icon: FileText, color: 'text-sage' },
-    { id: 3, type: 'schedule', description: 'Scheduled "Social Media Campaign: Product Launch"', time: '2 days ago', icon: Calendar, color: 'text-dusty-purple' },
-  ];
+interface ActivityItem {
+  id: number;
+  type: string;
+  description: string;
+  time: string;
+  icon: LucideIcon;
+  color: string;
+}
 
+interface RecentActivityProps {
+  activities: ActivityItem[];
+}
+
+const RecentActivity: React.FC<RecentActivityProps> = ({ activities }) => {
   return (
     <div className="bg-white rounded-2xl p-6 shadow-soft border border-neutral-100">
       <h2 className="text-lg font-semibold text-neutral-900 mb-4">Recent Activity</h2>

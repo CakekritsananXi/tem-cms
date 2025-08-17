@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest'; // Explicitly import beforeEach and vi
 import NewContentModal from './NewContentModal';
 import { format } from 'date-fns';
 

@@ -1,12 +1,19 @@
 "use client";
 
-const UpcomingDeadlines = () => {
-  const deadlines = [
-    { id: 1, title: 'Blog Post: Q2 Market Trends', date: 'May 15', status: 'Draft' },
-    { id: 2, title: 'Social Media Campaign: Summer Sale', date: 'May 20', status: 'Review' },
-    { id: 3, title: 'Newsletter: April Recap', date: 'May 25', status: 'Approved' },
-  ];
+import React from 'react';
 
+interface DeadlineItem {
+  id: number;
+  title: string;
+  date: string;
+  status: string;
+}
+
+interface UpcomingDeadlinesProps {
+  deadlines: DeadlineItem[];
+}
+
+const UpcomingDeadlines: React.FC<UpcomingDeadlinesProps> = ({ deadlines }) => {
   return (
     <div className="bg-white rounded-2xl p-6 shadow-soft border border-neutral-100">
       <h2 className="text-lg font-semibold text-neutral-900 mb-4">Upcoming Deadlines</h2>

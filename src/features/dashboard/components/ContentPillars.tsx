@@ -1,13 +1,18 @@
 "use client";
 
-const ContentPillars = () => {
-  const pillars = [
-    { name: 'Thought Leadership', progress: 75, color: 'bg-sage' },
-    { name: 'Product Education', progress: 90, color: 'bg-warm-blue' },
-    { name: 'Industry Insights', progress: 60, color: 'bg-dusty-purple' },
-    { name: 'Community Building', progress: 80, color: 'bg-soft-emerald' },
-  ];
+import React from 'react';
 
+interface ContentPillar {
+  name: string;
+  progress: number;
+  color: string;
+}
+
+interface ContentPillarsProps {
+  pillars: ContentPillar[];
+}
+
+const ContentPillars: React.FC<ContentPillarsProps> = ({ pillars }) => {
   return (
     <div className="bg-white rounded-2xl p-6 shadow-soft border border-neutral-100">
       <h2 className="text-lg font-semibold text-neutral-900 mb-4">Content Pillars</h2>
