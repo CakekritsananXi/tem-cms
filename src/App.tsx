@@ -11,6 +11,7 @@ import Analytics from './features/analytics/AnalyticsPage.tsx';
 import Collaboration from './features/collaboration/CollaborationPage.tsx';
 import SessionContextProvider from './components/SessionContextProvider.tsx';
 import Login from './pages/Login.tsx';
+import ToastProvider from './components/ToastProvider.tsx';
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
       <Router>
         <SessionContextProvider>
           <div className="min-h-screen bg-cream">
+            <ToastProvider />
             {/* Navigation should only show if authenticated, or be a different component for unauthenticated */}
             {/* For now, it will always show, but the SessionContextProvider will redirect if not logged in */}
             <Navigation /> 

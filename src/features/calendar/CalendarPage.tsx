@@ -1,17 +1,38 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Plus, Grid3X3, List, Calendar as CalendarIcon, Filter } from 'lucide-react';
 import { addMonths, subMonths, format } from 'date-fns';
 import CalendarGrid from './components/CalendarGrid.tsx';
 import ContentCard from './components/ContentCard.tsx';
-import NewContentModal from './components/NewContentModal.tsx'; // Import the new modal component
+import NewContentModal from './components/NewContentModal.tsx';
+import { getPosts, createPost, Post, NewPost } from '../../integrations/supabase/api';
+import toast from 'react-hot-toast';
 
 const Calendar = () => {
   const [view, setView] = useState<'month' | 'week' | 'day'>('month');
   const [currentDate, setCurrentDate] = useState(new Date());
   const [showNewContentModal, setShowNewContentModal] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchPosts = async () => {
+      try {
+        setLoading(true);
+        const fetchedPosts = await getPosts();
+        setPosts(fetchedPosts);
+      } catch (error) {
+        toast.error('Failed to load calendar content.');
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPosts();
+  }, []);
 
   const viewButtons = [
     { key: 'month', label: 'Month', icon: Grid3X3 },
@@ -33,7 +54,7 @@ const Calendar = () => {
     setSelectedDate(null);
   };
 
-  const handleCreateContent = (data: {
+  const handleCreateContent = async (data: {
     title: string;
     description: string;
     type: string;
@@ -41,13 +62,27 @@ const Calendar = () => {
     scheduledDate: string;
     scheduledTime: string;
   }) => {
-    console.log('Creating content:', {
-      ...data,
-      scheduledDateTime: `${data.scheduledDate} ${data.scheduledTime}`
-    });
-    // Here you would typically save to your state management or API
-    alert('Content scheduled successfully!');
-    // The modal will be closed by NewContentModal's internal logic after onCreateContent is called
+    const scheduledDateTime = new Date(`${data.scheduledDate}T${data.scheduledTime}`).toISOString();
+
+    const newPost: NewPost = {
+      content: data.title,
+      description: data.description,
+      type: data.type as Post['type'],
+      pillar: data.pillar,
+      status: 'scheduled',
+      scheduled_at: scheduledDateTime,
+      media_urls: [],
+    };
+
+    const toastId = toast.loading('Scheduling content...');
+    try {
+      const createdPost = await createPost(newPost);
+      setPosts(prevPosts => [...prevPosts, createdPost]);
+      toast.success('Content scheduled successfully!', { id: toastId });
+    } catch (error) {
+      toast.error('Failed to schedule content.', { id: toastId });
+      console.error(error);
+    }
   };
 
   return (
@@ -106,6 +141,8 @@ const Calendar = () => {
                   className={`flex items-center space-x-1 sm:space-x-2 px-2 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 ${
                     view === key
                       ? 'bg-white text-sage shadow-soft'
+                      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                      // @ts-ignore
                       : 'text-neutral-600 hover:text-neutral-900'
                   }`}
                 >
@@ -119,10 +156,17 @@ const Calendar = () => {
 
         {/* Calendar Grid */}
         <div className="bg-white rounded-2xl shadow-soft border border-neutral-100 overflow-hidden">
-          <CalendarGrid
-            currentDate={currentDate}
-            onDateClick={handleOpenNewContentModal}
-          />
+          {loading ? (
+            <div className="min-h-[400px] flex items-center justify-center">
+              <p className="text-neutral-600">Loading Calendar...</p>
+            </div>
+          ) : (
+            <CalendarGrid
+              currentDate={currentDate}
+              onDateClick={handleOpenNewContentModal}
+              posts={posts}
+            />
+          )}
         </div>
 
         {/* Content Quick Add */}
