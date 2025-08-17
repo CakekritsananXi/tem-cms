@@ -1,11 +1,10 @@
-import React from 'react';
 import { TrendingUp, TrendingDown, Eye, Heart, MessageCircle, Share } from 'lucide-react';
 
 interface MetricsOverviewProps {
   timeRange: string;
 }
 
-const MetricsOverview: React.FC<MetricsOverviewProps> = ({ timeRange }) => {
+const MetricsOverview: React.FC<MetricsOverviewProps> = () => {
   const metrics = [
     {
       label: 'Total Views',
