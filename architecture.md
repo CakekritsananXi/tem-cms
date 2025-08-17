@@ -1,95 +1,80 @@
 # Application Architecture
 
-This document outlines the architecture of the ContentFlow application. The diagram below is created using Mermaid syntax and can be rendered in any compatible viewer (like the GitHub markdown preview or a dedicated editor).
+This document outlines the high-level architecture of the ContentFlow application. The diagram below illustrates the primary components, routing, and data flow patterns.
 
-## Frontend Architecture Diagram
+### Architecture Diagram (Mermaid Syntax)
 
 ```mermaid
 graph TD
     subgraph "Browser"
-        App[App.tsx]
+        A[index.html] --> B{main.tsx};
     end
 
-    subgraph "Routing (react-router-dom)"
-        R_Dashboard["/"]
-        R_Calendar["/calendar"]
-        R_Ideation["/ideation"]
-        R_Strategy["/strategy"]
-        R_Library["/library"]
-        R_Analytics["/analytics"]
-        R_Collaboration["/collaboration"]
+    subgraph "React Application"
+        B --> C[DndProvider];
+        C --> D[Router];
+        D --> E[App.tsx];
+        E --> F[Navigation];
+        E --> G{Routes};
+
+        subgraph "Pages"
+            G --> P1[Dashboard];
+            G --> P2[Calendar];
+            G --> P3[Ideation];
+            G --> P4[Strategy];
+            G --> P5[Library];
+            G --> P6[Analytics];
+            G --> P7[Collaboration];
+        end
+
+        subgraph "Components"
+            P1 --> C_DB1[QuickActions];
+            P1 --> C_DB2[RecentActivity];
+            P1 --> C_DB3[ContentPillars];
+            P1 --> C_DB4[UpcomingDeadlines];
+
+            P2 --> C_CAL1[CalendarGrid];
+            P2 --> C_CAL2[ContentCard];
+
+            P6 --> C_ANA1[MetricsOverview];
+            P6 --> C_ANA2[ContentPerformance];
+        end
     end
 
-    subgraph "Pages"
-        P_Dashboard[Dashboard.tsx]
-        P_Calendar[Calendar.tsx]
-        P_Ideation[Ideation.tsx]
-        P_Strategy[Strategy.tsx]
-        P_Library[Library.tsx]
-        P_Analytics[Analytics.tsx]
-        P_Collaboration[Collaboration.tsx]
+    subgraph "Styling & Utilities"
+        S1[Tailwind CSS];
+        S2[date-fns];
+        S3[lucide-react];
     end
 
-    subgraph "Shared Components"
-        C_Navigation[Navigation.tsx]
-    end
-
-    subgraph "Feature Components"
-        C_Dashboard[...]
-        C_Calendar[...]
-        C_Ideation[...]
-        C_Strategy[...]
-        C_Library[...]
-        C_Analytics[...]
-        C_Collaboration[...]
-    end
-
-    %% Core Application Flow
-    App --> C_Navigation
-    App --> R_Dashboard
-    App --> R_Calendar
-    App --> R_Ideation
-    App --> R_Strategy
-    App --> R_Library
-    App --> R_Analytics
-    App --> R_Collaboration
-
-    %% Route to Page Mapping
-    R_Dashboard --> P_Dashboard
-    R_Calendar --> P_Calendar
-    R_Ideation --> P_Ideation
-    R_Strategy --> P_Strategy
-    R_Library --> P_Library
-    R_Analytics --> P_Analytics
-    R_Collaboration --> P_Collaboration
-
-    %% Page to Component Mapping
-    P_Dashboard --> C_Dashboard
-    P_Calendar --> C_Calendar
-    P_Ideation --> C_Ideation
-    P_Strategy --> C_Strategy
-    P_Library --> C_Library
-    P_Analytics --> C_Analytics
-    P_Collaboration --> C_Collaboration
-
-    %% Styling
-    style App fill:#f3f4f6,stroke:#4b5563,stroke-width:2px
-    style C_Navigation fill:#e5e7eb,stroke:#4b5563,stroke-width:2px
-    subgraph "Styling"
-        Tailwind[Tailwind CSS]
-    end
-    P_Dashboard --> Tailwind
-    P_Calendar --> Tailwind
-    C_Navigation --> Tailwind
+    style F fill:#f3e8d7,stroke:#333,stroke-width:2px
+    style P1 fill:#e3f2fd,stroke:#333,stroke-width:1px
+    style P2 fill:#e3f2fd,stroke:#333,stroke-width:1px
+    style P3 fill:#e3f2fd,stroke:#333,stroke-width:1px
+    style P4 fill:#e3f2fd,stroke:#333,stroke-width:1px
+    style P5 fill:#e3f2fd,stroke:#333,stroke-width:1px
+    style P6 fill:#e3f2fd,stroke:#333,stroke-width:1px
+    style P7 fill:#e3f2fd,stroke:#333,stroke-width:1px
 ```
 
-### Architectural Overview
+### Key Architectural Concepts
 
--   **Entry Point**: `src/main.tsx` renders the main `App` component.
--   **Core Component (`App.tsx`)**: This component sets up the `DndProvider` for drag-and-drop functionality and initializes `react-router-dom` for client-side routing. It also renders the persistent `Navigation` component.
--   **Routing**: All top-level routes are defined in `App.tsx`. Each route maps to a specific page component located in `src/pages/`.
--   **Pages (`src/pages/`)**: These are top-level components that compose the main view for each route. They are responsible for fetching page-specific data (if any) and assembling feature-specific components.
--   **Components (`src/components/`)**: Reusable UI elements are organized into subdirectories based on the feature they belong to (e.g., `dashboard`, `calendar`). This promotes modularity and separation of concerns.
--   **State Management**: The application currently relies on local component state (`useState`) for managing UI logic. There is no global state management library.
--   **Styling**: Styling is handled exclusively by **Tailwind CSS**, following a utility-first approach. There are no separate CSS files.
--   **Backend/API**: This is a purely frontend application. There are no backend APIs, databases, or authentication flows defined in the current codebase. All data is hardcoded within the components.
+1.  **Component-Based Structure:**
+    The application is built with React, following a component-based architecture. The UI is divided into two main categories:
+    -   **Pages (`src/pages`):** Top-level components that correspond to a specific route (e.g., `/dashboard`, `/calendar`).
+    -   **Components (`src/components`):** Reusable UI elements that are composed to build pages. These are further organized by feature (e.g., `dashboard`, `calendar`).
+
+2.  **Routing:**
+    Client-side routing is managed by `react-router-dom`. All routes are defined in `App.tsx`, which maps URL paths to their corresponding page components. The `Navigation` component uses `NavLink` to provide a consistent navigation experience.
+
+3.  **State Management:**
+    State is managed locally within components using React's built-in hooks (`useState`). There is no global state management library like Redux or Zustand, keeping the architecture simple and lightweight. Data is passed down from parent to child components via props.
+
+4.  **Drag and Drop:**
+    `react-dnd` with the `HTML5Backend` is used to implement drag-and-drop functionality, primarily within the Calendar page to allow users to move `ContentCard` components across the `CalendarGrid`.
+
+5.  **Styling:**
+    Styling is handled exclusively with Tailwind CSS. This utility-first approach allows for rapid development and consistent design without writing custom CSS. The `cn` utility function in `src/lib/utils.ts` is used to conditionally merge Tailwind classes.
+
+6.  **External Integrations:**
+    The current codebase is frontend-only and does not feature any explicit backend or third-party API integrations. All data is hardcoded within the components for demonstration purposes.

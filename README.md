@@ -1,33 +1,37 @@
-# ContentFlow - Content Strategy & Planning Application
+# ContentFlow - Content Planning & Strategy Platform
 
-ContentFlow is a modern, web-based application designed to help content creators, marketers, and teams plan, strategize, and manage their content lifecycle. From ideation to analytics, ContentFlow provides a centralized hub for a streamlined content workflow.
+ContentFlow is a modern, web-based application designed to streamline the content creation lifecycle. It provides a centralized hub for ideation, strategic planning, scheduling, and collaboration, enabling content teams to work more efficiently and effectively.
 
 ## Table of Contents
 
-1.  [Technical Requirements](#technical-requirements)
-2.  [Installation Guide](#installation-guide)
-3.  [Development Guidelines](#development-guidelines)
-4.  [Deployment Process](#deployment-process)
+1.  [Tech Stack](#tech-stack)
+2.  [Prerequisites](#prerequisites)
+3.  [Installation](#installation)
+4.  [Running the Application](#running-the-application)
+5.  [Available Scripts](#available-scripts)
+6.  [Environment Variables](#environment-variables)
+7.  [Development Guidelines](#development-guidelines)
+    *   [Code Style](#code-style)
+    *   [Git Workflow](#git-workflow)
+    *   [Pull Requests](#pull-requests)
+8.  [Deployment](#deployment)
 
----
+## Tech Stack
 
-## Technical Requirements
+-   **Framework:** [React 18](https://reactjs.org/) with [TypeScript](https://www.typescriptlang.org/)
+-   **Build Tool:** [Vite](https://vitejs.dev/)
+-   **Routing:** [React Router](https://reactrouter.com/)
+-   **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+-   **Icons:** [Lucide React](https://lucide.dev/)
+-   **Drag & Drop:** [React DnD](https://react-dnd.github.io/react-dnd/about)
+-   **Date Handling:** [date-fns](https://date-fns.org/)
 
-### Development Environment
-- **Node.js**: `v18.x` or later
-- **npm**: `v9.x` or later (or `yarn v1.22.x` or later)
-- **Operating System**: macOS, Windows (with WSL2), or Linux
-- **Browser**: A modern web browser with developer tools (Chrome, Firefox, Edge).
+## Prerequisites
 
-### System Dependencies
-This project has no external system dependencies beyond the Node.js runtime and a package manager.
+-   [Node.js](https://nodejs.org/) (v18.x or later recommended)
+-   [npm](https://www.npmjs.com/) (v9.x or later recommended) or [yarn](https://yarnpkg.com/)
 
-### Environment Variables
-This project does not currently require any environment variables. An example file (`.env.example`) is provided for future use. If variables are added, they should be documented there and loaded by the Vite development server.
-
----
-
-## Installation Guide
+## Installation
 
 1.  **Clone the repository:**
     ```bash
@@ -36,68 +40,65 @@ This project does not currently require any environment variables. An example fi
     ```
 
 2.  **Install dependencies:**
-    Using npm:
     ```bash
     npm install
     ```
-    Using yarn:
+
+3.  **Set up environment variables:**
+    Create a `.env` file in the project root by copying the example file:
     ```bash
-    yarn install
+    cp .env.example .env
     ```
+    Update the variables in `.env` as needed for your local environment.
 
-3.  **Run the development server:**
-    ```bash
-    npm run dev
-    ```
-    The application will be available at `http://localhost:5173`. The server supports Hot Module Replacement (HMR) for a fast development experience.
+## Running the Application
 
-### Troubleshooting
-- **Dependency Issues:** If you encounter issues after `npm install`, try deleting `node_modules` and `package-lock.json`, then run `npm install` again.
-- **Port Conflict:** If port 5173 is in use, the server may fail to start. You can specify a different port: `npm run dev -- --port 3000`.
+To start the development server, run:
 
----
+```bash
+npm run dev
+```
+
+The application will be available at `http://localhost:5173` by default.
+
+## Available Scripts
+
+-   `npm run dev`: Starts the development server with Hot Module Replacement (HMR).
+-   `npm run build`: Compiles and bundles the application for production.
+-   `npm run lint`: Lints the codebase using ESLint to find and fix problems.
+-   `npm run preview`: Starts a local server to preview the production build.
+
+For more details, see the [Scripts Documentation](./scripts.md).
+
+## Environment Variables
+
+All required environment variables are documented in the `.env.example` file. These are necessary for the application to connect to backend services and external APIs.
 
 ## Development Guidelines
 
 ### Code Style
-- The project uses **ESLint** to enforce code quality and style.
-- **TypeScript** is used for static typing. Please adhere to strong typing practices.
-- **Tailwind CSS** is used for styling. Follow utility-first principles and avoid writing custom CSS files.
-- Component structure should follow the "one component per file" rule.
+
+This project uses ESLint for code linting and Prettier for formatting. It's recommended to use an editor extension to automatically format code on save.
 
 ### Git Workflow
-- **Branch Naming:** All branches should follow the format `[type]/[ticket-number]-[description]`.
-  - `[type]`: `feat`, `fix`, `chore`, `docs`, `refactor`
-  - `[ticket-number]`: e.g., `PROJ-123`
-  - `[description]`: A short, kebab-case description.
-  - **Example:** `feat/CF-42-add-user-authentication`
 
-- **Commits:** Follow the [Conventional Commits](https://www.conventionalcommits.org/) specification.
+1.  **Branch Naming:** All branches should follow the format `[type]/[ticket-number]-[short-description]`.
+    -   `feat/T-123-add-user-authentication`
+    -   `fix/T-456-resolve-calendar-bug`
+    -   `chore/T-789-update-dependencies`
 
-### Pull Request (PR) Process
-- All new code must be submitted via a Pull Request from a feature branch to `main`.
-- Use the provided Pull Request template in GitHub.
-- Ensure your PR includes a clear description of changes, testing steps, and any relevant screenshots.
-- At least one approval from a team member is required to merge.
+2.  **Commits:** Follow the [Conventional Commits](https://www.conventionalcommits.org/) specification.
 
----
+### Pull Requests
 
-## Deployment Process
+-   Create a Pull Request (PR) from your feature branch to the `main` branch.
+-   Use the provided [PR template](./.github/PULL_REQUEST_TEMPLATE.md) to describe your changes.
+-   Ensure all CI checks pass.
+-   At least one code review approval is required before merging.
 
-This is a static React application built with Vite.
+## Deployment
 
-1.  **Build the application:**
-    ```bash
-    npm run build
-    ```
-    This command bundles the application into the `dist/` directory.
+Deployment is handled via automated CI/CD pipelines triggered by merges to the `main` branch. Ensure all environment variables are configured correctly in the deployment environment (e.g., Vercel, Netlify, AWS).
 
-2.  **Deploy:**
-    The `dist/` directory contains the production-ready static assets. Deploy this directory to any static hosting provider, such as:
-    - Vercel
-    - Netlify
-    - AWS S3 with CloudFront
-    - GitHub Pages
-
-### Rollback Procedures
-For most static hosting providers, rollbacks can be performed by redeploying a previous Git commit or selecting a previous deployment from the provider's dashboard.
+**Rollback Procedure:**
+In case of a critical issue, revert the merge commit from the `main` branch and redeploy the previous stable version.

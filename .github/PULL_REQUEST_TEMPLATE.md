@@ -1,45 +1,31 @@
----
-name: Pull Request
-about: Propose a change to the codebase
-title: '[TYPE]: Brief description of changes'
-labels: ''
-assignees: ''
-
----
-
 ## Description
 
-Please provide a clear and concise description of the changes you are proposing. Explain the "why" behind this change.
+Please include a summary of the change and which issue is fixed. Please also include relevant motivation and context.
 
-## Related Issue
+Fixes # (issue)
 
-Closes #[issue_number]
+## Type of change
 
-## Changes Made
+Please delete options that are not relevant.
 
-- [ ] **Feature:** A brief description of the new feature.
-- [ ] **Fix:** A brief description of the bug fix.
-- [ ] **Refactor:** A brief description of the code improvement.
-- [ ] **Chore:** A brief description of the maintenance task.
+- [ ] Bug fix (non-breaking change which fixes an issue)
+- [ ] New feature (non-breaking change which adds functionality)
+- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
+- [ ] This change requires a documentation update
 
-## Testing Steps
+## How Has This Been Tested?
 
-Please provide detailed steps on how to test your changes.
+Please describe the tests that you ran to verify your changes. Provide instructions so we can reproduce.
 
-1. `git checkout [your-branch-name]`
-2. `npm install`
-3. `npm run dev`
-4. Navigate to...
-5. Verify that...
+- [ ] Test A
+- [ ] Test B
 
-## Screenshots
+## Checklist:
 
-(If applicable, add screenshots to help explain your changes.)
-
-## Review Checklist
-
-- [ ] My code follows the project's coding standards.
-- [ ] I have performed a self-review of my own code.
-- [ ] I have commented my code, particularly in hard-to-understand areas.
-- [ ] I have made corresponding changes to the documentation.
-- [ ] My changes generate no new warnings.
+- [ ] My code follows the style guidelines of this project
+- [ ] I have performed a self-review of my own code
+- [ ] I have commented my code, particularly in hard-to-understand areas
+- [ ] I have made corresponding changes to the documentation
+- [ ] My changes generate no new warnings
+- [ ] I have added tests that prove my fix is effective or that my feature works
+- [ ] New and existing unit tests pass locally with my changes
