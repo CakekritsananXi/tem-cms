@@ -1,7 +1,7 @@
 import { Target, FileText, TrendingUp, Users } from 'lucide-react';
-import ContentPillarsStrategy from '../components/strategy/ContentPillarsStrategy';
-import ContentBriefs from '../components/strategy/ContentBriefs';
-import StrategicGoals from '../components/strategy/StrategicGoals';
+import ContentPillarsStrategy from './components/ContentPillarsStrategy.tsx';
+import ContentBriefs from './components/ContentBriefs.tsx';
+import StrategicGoals from './components/StrategicGoals.tsx';
 
 const Strategy = () => {
   return (

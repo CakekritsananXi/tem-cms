@@ -2,13 +2,13 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import Navigation from './components/Navigation';
-import Dashboard from './pages/Dashboard';
-import Calendar from './pages/Calendar';
-import Ideation from './pages/Ideation';
-import Strategy from './pages/Strategy';
-import Library from './pages/Library';
-import Analytics from './pages/Analytics';
-import Collaboration from './pages/Collaboration';
+import Dashboard from './features/dashboard/DashboardPage.tsx';
+import Calendar from './features/calendar/CalendarPage.tsx';
+import Ideation from './features/ideation/IdeationPage.tsx';
+import Strategy from './features/strategy/StrategyPage.tsx';
+import Library from './features/library/LibraryPage.tsx';
+import Analytics from './features/analytics/AnalyticsPage.tsx';
+import Collaboration from './features/collaboration/CollaborationPage.tsx';
 
 function App() {
   return (

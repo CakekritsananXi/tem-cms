@@ -1,8 +1,8 @@
 import { Users, MessageCircle, Clock, Plus } from 'lucide-react';
-import TeamMembers from '../components/collaboration/TeamMembers';
-import RecentCollaboration from '../components/collaboration/RecentCollaboration';
-import SharedProjects from '../components/collaboration/SharedProjects';
-import ActivityFeed from '../components/collaboration/ActivityFeed';
+import TeamMembers from './components/TeamMembers.tsx';
+import RecentCollaboration from './components/RecentCollaboration.tsx';
+import SharedProjects from './components/SharedProjects.tsx';
+import ActivityFeed from './components/ActivityFeed.tsx';
 
 const Collaboration = () => {
   return (

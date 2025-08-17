@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Search, Filter, Grid3X3, List, Plus } from 'lucide-react';
-import AssetGrid from '../components/library/AssetGrid';
-import AssetList from '../components/library/AssetList';
-import FolderTree from '../components/library/FolderTree';
+import AssetGrid from './components/AssetGrid.tsx';
+import AssetList from './components/AssetList.tsx';
+import FolderTree from './components/FolderTree.tsx';
 
 const Library = () => {
   const [view, setView] = useState<'grid' | 'list'>('grid');

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Plus, Lightbulb, Tag, Filter } from 'lucide-react';
-import IdeaBoard from '../components/ideation/IdeaBoard';
-import IdeaCapture from '../components/ideation/IdeaCapture';
-import TopicClusters from '../components/ideation/TopicClusters';
+import IdeaBoard from './components/IdeaBoard.tsx';
+import IdeaCapture from './components/IdeaCapture.tsx';
+import TopicClusters from './components/TopicClusters.tsx';
 
 const Ideation = () => {
   const [showCapture, setShowCapture] = useState(false);

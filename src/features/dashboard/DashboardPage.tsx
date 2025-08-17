@@ -1,8 +1,8 @@
 import { Calendar, Lightbulb, Target, TrendingUp } from 'lucide-react';
-import QuickActions from '../components/dashboard/QuickActions';
-import RecentActivity from '../components/dashboard/RecentActivity';
-import ContentPillars from '../components/dashboard/ContentPillars';
-import UpcomingDeadlines from '../components/dashboard/UpcomingDeadlines';
+import QuickActions from './components/QuickActions.tsx';
+import RecentActivity from './components/RecentActivity.tsx';
+import ContentPillars from './components/ContentPillars.tsx';
+import UpcomingDeadlines from './components/UpcomingDeadlines.tsx';
 
 const Dashboard = () => {
   return (

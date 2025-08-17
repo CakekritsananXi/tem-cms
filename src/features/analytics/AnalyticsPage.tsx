@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Download } from 'lucide-react';
-import MetricsOverview from '../components/analytics/MetricsOverview';
-import ContentPerformance from '../components/analytics/ContentPerformance';
-import ChannelAnalytics from '../components/analytics/ChannelAnalytics';
-import PlanningInsights from '../components/analytics/PlanningInsights';
+import MetricsOverview from './components/MetricsOverview.tsx';
+import ContentPerformance from './components/ContentPerformance.tsx';
+import ChannelAnalytics from './components/ChannelAnalytics.tsx';
+import PlanningInsights from './components/PlanningInsights.tsx';
 
 const Analytics = () => {
   const [timeRange, setTimeRange] = useState('30d');
