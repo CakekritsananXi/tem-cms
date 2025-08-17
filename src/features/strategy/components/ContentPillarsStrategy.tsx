@@ -2,13 +2,17 @@
 
 import { Target, Plus } from 'lucide-react';
 
-const ContentPillarsStrategy = () => {
-  const pillars = [
-    { id: 1, name: 'Thought Leadership', description: 'Establish expertise and authority in the industry.', contentCount: 15 },
-    { id: 2, name: 'Product Education', description: 'Educate users on product features and benefits.', contentCount: 20 },
-    { id: 3, name: 'Community Building', description: 'Foster engagement and loyalty among the audience.', contentCount: 10 },
-  ];
+interface Pillar {
+  name: string;
+  description: string;
+  contentCount: number;
+}
 
+interface ContentPillarsStrategyProps {
+  pillars: Pillar[];
+}
+
+const ContentPillarsStrategy: React.FC<ContentPillarsStrategyProps> = ({ pillars }) => {
   return (
     <div className="bg-white rounded-2xl p-6 shadow-soft border border-neutral-100">
       <div className="flex items-center justify-between mb-4">
@@ -19,16 +23,22 @@ const ContentPillarsStrategy = () => {
         </button>
       </div>
       <div className="space-y-4">
-        {pillars.map(pillar => (
-          <div key={pillar.id} className="border border-neutral-200 rounded-xl p-4 hover:bg-neutral-50 transition-colors duration-200 cursor-pointer">
-            <h3 className="text-base font-medium text-neutral-800 mb-1">{pillar.name}</h3>
-            <p className="text-sm text-neutral-600 mb-2">{pillar.description}</p>
-            <div className="flex items-center text-xs text-neutral-500">
-              <Target className="w-3 h-3 mr-1" />
-              <span>{pillar.contentCount} pieces of content</span>
+        {pillars.length > 0 ? (
+          pillars.map(pillar => (
+            <div key={pillar.name} className="border border-neutral-200 rounded-xl p-4 hover:bg-neutral-50 transition-colors duration-200 cursor-pointer">
+              <h3 className="text-base font-medium text-neutral-800 mb-1">{pillar.name}</h3>
+              <p className="text-sm text-neutral-600 mb-2">{pillar.description}</p>
+              <div className="flex items-center text-xs text-neutral-500">
+                <Target className="w-3 h-3 mr-1" />
+                <span>{pillar.contentCount} pieces of content</span>
+              </div>
             </div>
+          ))
+        ) : (
+          <div className="text-center py-8 text-neutral-500">
+            <p>No content pillars defined yet. Start creating posts to see them here.</p>
           </div>
-        ))}
+        )}
       </div>
     </div>
   );
