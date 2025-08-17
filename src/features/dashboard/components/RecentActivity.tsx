@@ -1,11 +1,10 @@
 "use client";
 
 import React from 'react';
-import { LucideIcon } from 'lucide-react'; // Only LucideIcon type is needed here
+import { LucideIcon } from 'lucide-react';
 
 interface ActivityItem {
-  id: number;
-  type: string;
+  id: string; // Changed from number to string to match post ID
   description: string;
   time: string;
   icon: LucideIcon;
@@ -23,7 +22,7 @@ const RecentActivity: React.FC<RecentActivityProps> = ({ activities }) => {
       <ul className="space-y-4">
         {activities.map(activity => (
           <li key={activity.id} className="flex items-start space-x-3">
-            <div className={`w-8 h-8 rounded-full flex items-center justify-center ${activity.color}/10`}>
+            <div className={`w-8 h-8 rounded-full flex items-center justify-center ${activity.color.replace('text-', 'bg-')}/10`}>
               <activity.icon className={`w-4 h-4 ${activity.color}`} />
             </div>
             <div>

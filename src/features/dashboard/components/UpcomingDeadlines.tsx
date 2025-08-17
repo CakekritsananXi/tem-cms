@@ -3,7 +3,7 @@
 import React from 'react';
 
 interface DeadlineItem {
-  id: number;
+  id: string; // Changed from number to string
   title: string;
   date: string;
   status: string;
@@ -24,7 +24,7 @@ const UpcomingDeadlines: React.FC<UpcomingDeadlinesProps> = ({ deadlines }) => {
               <p className="text-sm font-medium text-neutral-800">{item.title}</p>
               <p className="text-xs text-neutral-500">{item.date}</p>
             </div>
-            <span className="text-xs px-2 py-1 rounded-full bg-neutral-100 text-neutral-600">
+            <span className="text-xs px-2 py-1 rounded-full bg-neutral-100 text-neutral-600 capitalize">
               {item.status}
             </span>
           </li>
