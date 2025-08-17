@@ -11,11 +11,11 @@ interface ContentCardProps {
 }
 
 const typeIcons = {
-  blog: FileText,
-  social: Share2,
-  email: Mail,
-  video: Video,
-  podcast: Mic,
+  blog: { component: FileText, testId: 'file-text-icon' },
+  social: { component: Share2, testId: 'share-2-icon' },
+  email: { component: Mail, testId: 'mail-icon' },
+  video: { component: Video, testId: 'video-icon' },
+  podcast: { component: Mic, testId: 'mic-icon' },
 };
 
 const statusColors = {
@@ -26,13 +26,13 @@ const statusColors = {
 };
 
 const ContentCard: React.FC<ContentCardProps> = ({ title, type, status, dueDate, pillar }) => {
-  const Icon = typeIcons[type];
+  const { component: Icon, testId } = typeIcons[type];
 
   return (
     <div className="bg-white rounded-2xl p-6 shadow-soft border border-neutral-100 hover:shadow-medium transition-shadow duration-250 cursor-pointer">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center space-x-2">
-          <Icon className="w-5 h-5 text-neutral-600" />
+          <Icon className="w-5 h-5 text-neutral-600" data-testid={testId} />
           <span className="text-sm font-medium text-neutral-800 capitalize">{type}</span>
         </div>
         <span className={`text-xs px-2 py-1 rounded-full ${statusColors[status]} font-medium capitalize`}>
