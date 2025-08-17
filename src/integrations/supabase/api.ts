@@ -46,6 +46,15 @@ export interface Brief {
 // Type for creating a new brief
 export type NewBrief = Omit<Brief, 'id' | 'user_id' | 'created_at' | 'status'>;
 
+// Define a type for our Profile object
+export interface Profile {
+  id: string;
+  first_name: string | null;
+  last_name: string | null;
+  avatar_url: string | null;
+  updated_at: string | null;
+}
+
 
 /**
  * Fetches all posts for the currently authenticated user.
@@ -178,6 +187,54 @@ export const createBrief = async (briefData: NewBrief): Promise<Brief> => {
     throw error;
   }
   if (!data) throw new Error('Failed to create brief.');
+
+  return data;
+};
+
+/**
+ * Fetches the profile for the currently authenticated user.
+ */
+export const getProfile = async (): Promise<Profile | null> => {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) throw new Error('User not authenticated');
+
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('id', session.user.id)
+    .single();
+
+  if (error) {
+    // It's not an error if the profile doesn't exist yet.
+    if (error.code === 'PGRST116') {
+      return null;
+    }
+    console.error('Error fetching profile:', error);
+    throw error;
+  }
+
+  return data;
+};
+
+/**
+ * Updates the profile for the currently authenticated user.
+ */
+export const updateProfile = async (profileData: Partial<Omit<Profile, 'id' | 'updated_at'>>): Promise<Profile> => {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) throw new Error('User not authenticated');
+
+  const { data, error } = await supabase
+    .from('profiles')
+    .update({ ...profileData, updated_at: new Date().toISOString() })
+    .eq('id', session.user.id)
+    .select()
+    .single();
+
+  if (error) {
+    console.error('Error updating profile:', error);
+    throw error;
+  }
+  if (!data) throw new Error('Failed to update profile.');
 
   return data;
 };

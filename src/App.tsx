@@ -12,6 +12,7 @@ import Collaboration from './features/collaboration/CollaborationPage.tsx';
 import SessionContextProvider from './components/SessionContextProvider.tsx';
 import Login from './pages/Login.tsx';
 import ToastProvider from './components/ToastProvider.tsx';
+import SettingsPage from './pages/SettingsPage.tsx';
 
 function App() {
   return (
@@ -33,6 +34,7 @@ function App() {
                 <Route path="/library" element={<Library />} />
                 <Route path="/analytics" element={<Analytics />} />
                 <Route path="/collaboration" element={<Collaboration />} />
+                <Route path="/settings" element={<SettingsPage />} />
               </Routes>
             </main>
           </div>
