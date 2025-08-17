@@ -10,7 +10,8 @@ import {
   Home,
   PenTool,
   Settings,
-  LogOut
+  LogOut,
+  Link as LinkIcon
 } from 'lucide-react';
 import { useSession } from './SessionContextProvider';
 import { supabase } from '../integrations/supabase/client';
@@ -30,6 +31,7 @@ const Navigation = () => {
     { path: '/library', icon: FolderOpen, label: 'Library' },
     { path: '/analytics', icon: BarChart3, label: 'Analytics' },
     { path: '/collaboration', icon: Users, label: 'Team' },
+    { path: '/social-accounts', icon: LinkIcon, label: 'Socials' },
   ];
 
   const handleSignOut = async () => {

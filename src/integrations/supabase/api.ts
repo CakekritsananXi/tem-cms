@@ -76,6 +76,18 @@ export type TeamMemberWithProfile = TeamMember & {
   profiles: Pick<Profile, 'first_name' | 'last_name' | 'avatar_url'> | null;
 };
 
+// Define SocialAccount type
+export interface SocialAccount {
+  id: string;
+  user_id: string;
+  platform: string;
+  username: string;
+  profile_url: string;
+  avatar_url: string;
+  ayrshare_profile_key: string;
+  created_at: string;
+}
+
 
 /**
  * Fetches all posts for the currently authenticated user.
@@ -332,6 +344,51 @@ export const inviteTeamMember = async (teamId: string, email: string, role: 'adm
 
   if (error) {
     console.error('Error inviting team member:', error);
+    throw error;
+  }
+};
+
+/**
+ * Fetches all social accounts for the currently authenticated user.
+ */
+export const getSocialAccounts = async (): Promise<SocialAccount[]> => {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) throw new Error('User not authenticated');
+
+  const { data, error } = await supabase
+    .from('social_accounts')
+    .select('*')
+    .eq('user_id', session.user.id);
+
+  if (error) {
+    console.error('Error fetching social accounts:', error);
+    throw error;
+  }
+
+  return data || [];
+};
+
+/**
+ * Invokes the edge function to generate an Ayrshare JWT for the current user.
+ */
+export const generateAyrshareJWT = async (): Promise<{ jwt: string }> => {
+  const { data, error } = await supabase.functions.invoke('generate-ayrshare-jwt');
+
+  if (error) {
+    console.error('Error generating Ayrshare JWT:', error);
+    throw error;
+  }
+  return data;
+};
+
+/**
+ * Invokes the edge function to sync Ayrshare profiles for the current user.
+ */
+export const syncAyrshareProfiles = async (): Promise<void> => {
+  const { error } = await supabase.functions.invoke('sync-ayrshare-profiles');
+
+  if (error) {
+    console.error('Error syncing Ayrshare profiles:', error);
     throw error;
   }
 };
