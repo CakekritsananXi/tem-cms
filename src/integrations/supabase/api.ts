@@ -55,6 +55,27 @@ export interface Profile {
   updated_at: string | null;
 }
 
+// Define Team and TeamMember types
+export interface Team {
+  id: string;
+  name: string;
+  owner_id: string;
+  created_at: string;
+}
+
+export interface TeamMember {
+  id: string;
+  team_id: string;
+  user_id: string;
+  role: 'admin' | 'viewer';
+  created_at: string;
+}
+
+// A combined type for fetching members with their profile info
+export type TeamMemberWithProfile = TeamMember & {
+  profiles: Pick<Profile, 'first_name' | 'last_name' | 'avatar_url'> | null;
+};
+
 
 /**
  * Fetches all posts for the currently authenticated user.
@@ -237,4 +258,63 @@ export const updateProfile = async (profileData: Partial<Omit<Profile, 'id' | 'u
   if (!data) throw new Error('Failed to update profile.');
 
   return data;
+};
+
+/**
+ * Fetches the teams for the currently authenticated user.
+ * @returns A promise that resolves to an array of teams.
+ */
+export const getTeamsForUser = async (): Promise<Team[]> => {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) throw new Error('User not authenticated');
+
+  const { data: teamMemberships, error: membershipError } = await supabase
+    .from('team_members')
+    .select('team_id')
+    .eq('user_id', session.user.id);
+
+  if (membershipError) {
+    console.error('Error fetching user team memberships:', membershipError);
+    throw membershipError;
+  }
+
+  const teamIds = teamMemberships.map(m => m.team_id);
+
+  const { data: teams, error: teamsError } = await supabase
+    .from('teams')
+    .select('*')
+    .in('id', teamIds);
+
+  if (teamsError) {
+    console.error('Error fetching teams:', teamsError);
+    throw teamsError;
+  }
+
+  return teams || [];
+};
+
+/**
+ * Fetches all members for a given team, including their profile information.
+ * @param teamId The ID of the team.
+ * @returns A promise that resolves to an array of team members with their profiles.
+ */
+export const getTeamMembers = async (teamId: string): Promise<TeamMemberWithProfile[]> => {
+  const { data, error } = await supabase
+    .from('team_members')
+    .select(`
+      *,
+      profiles (
+        first_name,
+        last_name,
+        avatar_url
+      )
+    `)
+    .eq('team_id', teamId);
+
+  if (error) {
+    console.error('Error fetching team members:', error);
+    throw error;
+  }
+
+  return data || [];
 };
