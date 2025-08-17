@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import { format } from 'date-fns';
+import { SocialAccount } from '../../../integrations/supabase/api';
+import { Link } from 'react-router-dom';
 
 interface NewContentModalProps {
   isOpen: boolean;
@@ -15,16 +17,19 @@ interface NewContentModalProps {
     pillar: string;
     scheduledDate: string;
     scheduledTime: string;
+    targetAccounts: string[];
   }) => void;
+  socialAccounts: SocialAccount[];
 }
 
-const NewContentModal: React.FC<NewContentModalProps> = ({ isOpen, onClose, selectedDate, onCreateContent }) => {
+const NewContentModal: React.FC<NewContentModalProps> = ({ isOpen, onClose, selectedDate, onCreateContent, socialAccounts }) => {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [type, setType] = useState('blog');
   const [pillar, setPillar] = useState('');
   const [scheduledDate, setScheduledDate] = useState('');
   const [scheduledTime, setScheduledTime] = useState('09:00');
+  const [selectedAccounts, setSelectedAccounts] = useState<string[]>([]);
 
   useEffect(() => {
     if (isOpen) {
@@ -34,15 +39,24 @@ const NewContentModal: React.FC<NewContentModalProps> = ({ isOpen, onClose, sele
       setPillar('');
       setScheduledDate(selectedDate ? format(selectedDate, 'yyyy-MM-dd') : format(new Date(), 'yyyy-MM-dd'));
       setScheduledTime('09:00');
+      setSelectedAccounts([]);
     }
   }, [isOpen, selectedDate]);
+
+  const handleAccountToggle = (profileKey: string) => {
+    setSelectedAccounts(prev =>
+      prev.includes(profileKey)
+        ? prev.filter(key => key !== profileKey)
+        : [...prev, profileKey]
+    );
+  };
 
   const handleSubmit = () => {
     if (!title.trim()) {
       alert('Please enter a content title');
       return;
     }
-    onCreateContent({ title, description, type, pillar, scheduledDate, scheduledTime });
+    onCreateContent({ title, description, type, pillar, scheduledDate, scheduledTime, targetAccounts: selectedAccounts });
     onClose(); // Close modal after creation
   };
 
@@ -120,6 +134,32 @@ const NewContentModal: React.FC<NewContentModalProps> = ({ isOpen, onClose, sele
                 <option value="Community Building">Community Building</option>
               </select>
             </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-neutral-700 mb-2">
+              Publish to
+            </label>
+            {socialAccounts.length > 0 ? (
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3 bg-neutral-50 rounded-lg">
+                {socialAccounts.map(account => (
+                  <div key={account.id} className="flex items-center">
+                    <input
+                      type="checkbox"
+                      id={`account-${account.id}`}
+                      checked={selectedAccounts.includes(account.ayrshare_profile_key)}
+                      onChange={() => handleAccountToggle(account.ayrshare_profile_key)}
+                      className="h-4 w-4 rounded border-gray-300 text-sage focus:ring-sage"
+                    />
+                    <label htmlFor={`account-${account.id}`} className="ml-2 text-sm text-neutral-700 capitalize">{account.platform}</label>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-sm text-neutral-500 bg-neutral-50 p-3 rounded-lg">
+                No social accounts connected. Please connect accounts on the <Link to="/social-accounts" className="text-sage underline hover:text-sage/80">Socials</Link> page.
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

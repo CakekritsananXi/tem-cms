@@ -6,7 +6,7 @@ import { addMonths, subMonths, format } from 'date-fns';
 import CalendarGrid from './components/CalendarGrid.tsx';
 import ContentCard from './components/ContentCard.tsx';
 import NewContentModal from './components/NewContentModal.tsx';
-import { getPosts, createPost, Post, NewPost } from '../../integrations/supabase/api';
+import { getPosts, createPost, Post, NewPost, getSocialAccounts, SocialAccount } from '../../integrations/supabase/api';
 import toast from 'react-hot-toast';
 
 const Calendar = () => {
@@ -15,14 +15,19 @@ const Calendar = () => {
   const [showNewContentModal, setShowNewContentModal] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [posts, setPosts] = useState<Post[]>([]);
+  const [socialAccounts, setSocialAccounts] = useState<SocialAccount[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchPosts = async () => {
+    const fetchPageData = async () => {
       try {
         setLoading(true);
-        const fetchedPosts = await getPosts();
+        const [fetchedPosts, fetchedAccounts] = await Promise.all([
+          getPosts(),
+          getSocialAccounts()
+        ]);
         setPosts(fetchedPosts);
+        setSocialAccounts(fetchedAccounts);
       } catch (error) {
         toast.error('Failed to load calendar content.');
         console.error(error);
@@ -31,7 +36,7 @@ const Calendar = () => {
       }
     };
 
-    fetchPosts();
+    fetchPageData();
   }, []);
 
   const viewButtons = [
@@ -61,6 +66,7 @@ const Calendar = () => {
     pillar: string;
     scheduledDate: string;
     scheduledTime: string;
+    targetAccounts: string[];
   }) => {
     const scheduledDateTime = new Date(`${data.scheduledDate}T${data.scheduledTime}`).toISOString();
 
@@ -72,6 +78,7 @@ const Calendar = () => {
       status: 'scheduled',
       scheduled_at: scheduledDateTime,
       media_urls: [],
+      target_accounts: data.targetAccounts,
     };
 
     const toastId = toast.loading('Scheduling content...');
@@ -201,6 +208,7 @@ const Calendar = () => {
         onClose={handleCloseModal}
         selectedDate={selectedDate}
         onCreateContent={handleCreateContent}
+        socialAccounts={socialAccounts}
       />
     </>
   );
