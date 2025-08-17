@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
-import { getPosts, Post } from '../../integrations/supabase/api';
+import { getPosts, Post, getBriefs, Brief } from '../../integrations/supabase/api';
 import ContentPillarsStrategy from './components/ContentPillarsStrategy.tsx';
 import ContentBriefs from './components/ContentBriefs.tsx';
 import StrategicGoals from './components/StrategicGoals.tsx';
@@ -17,13 +17,18 @@ const pillarDescriptions: Record<string, string> = {
 const Strategy = () => {
   const [loading, setLoading] = useState(true);
   const [posts, setPosts] = useState<Post[]>([]);
+  const [briefs, setBriefs] = useState<Brief[]>([]);
 
   useEffect(() => {
     const fetchStrategyData = async () => {
       try {
         setLoading(true);
-        const fetchedPosts = await getPosts();
+        const [fetchedPosts, fetchedBriefs] = await Promise.all([
+          getPosts(),
+          getBriefs(),
+        ]);
         setPosts(fetchedPosts);
+        setBriefs(fetchedBriefs);
       } catch (error) {
         toast.error('Failed to load strategy data.');
         console.error(error);
@@ -51,7 +56,7 @@ const Strategy = () => {
 
   const overviewStats = {
     pillarCount: pillarData.length,
-    activeBriefs: 12, // Placeholder
+    activeBriefs: briefs.filter(b => b.status !== 'Approved').length,
     goalProgress: 89, // Placeholder
     teamMembers: 5, // Placeholder
   };
@@ -73,7 +78,7 @@ const Strategy = () => {
       {/* Main Content */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-8">
-          <ContentBriefs />
+          <ContentBriefs briefs={briefs} />
           <ContentPillarsStrategy pillars={pillarData} />
         </div>
         

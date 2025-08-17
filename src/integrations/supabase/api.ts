@@ -33,6 +33,19 @@ export interface Idea {
 // Type for creating a new idea
 export type NewIdea = Omit<Idea, 'id' | 'user_id' | 'created_at' | 'status'>;
 
+// Define a type for our Brief object
+export interface Brief {
+  id: string;
+  user_id: string;
+  title: string;
+  status: 'Draft' | 'In Review' | 'Approved';
+  due_date?: string; // ISO date string
+  created_at: string;
+}
+
+// Type for creating a new brief
+export type NewBrief = Omit<Brief, 'id' | 'user_id' | 'created_at' | 'status'>;
+
 
 /**
  * Fetches all posts for the currently authenticated user.
@@ -122,6 +135,49 @@ export const createIdea = async (ideaData: NewIdea): Promise<Idea> => {
     throw error;
   }
   if (!data) throw new Error('Failed to create idea.');
+
+  return data;
+};
+
+/**
+ * Fetches all briefs for the currently authenticated user.
+ */
+export const getBriefs = async (): Promise<Brief[]> => {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) throw new Error('User not authenticated');
+
+  const { data, error } = await supabase
+    .from('briefs')
+    .select('*')
+    .eq('user_id', session.user.id)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Error fetching briefs:', error);
+    throw error;
+  }
+
+  return data || [];
+};
+
+/**
+ * Creates a new brief for the currently authenticated user.
+ */
+export const createBrief = async (briefData: NewBrief): Promise<Brief> => {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) throw new Error('User not authenticated');
+
+  const { data, error } = await supabase
+    .from('briefs')
+    .insert({ ...briefData, user_id: session.user.id })
+    .select()
+    .single();
+
+  if (error) {
+    console.error('Error creating brief:', error);
+    throw error;
+  }
+  if (!data) throw new Error('Failed to create brief.');
 
   return data;
 };
